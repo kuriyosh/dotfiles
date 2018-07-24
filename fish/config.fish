@@ -1,12 +1,12 @@
-x# Set Path
+# Set Path
 set PATH ~/.nodebrew/current/bin $PATH
 set PATH ~/Library/Android/sdk/platform-tools $PATH
 set PATH ~/Library/Android/sdk/tools $PATH
 set -x PATH $HOME/.pyenv/bin $PATH
 
 # pyenv init
-# eval (pyenv init - | source)
-# eval (rbenv init - | source)
+eval (rbenv init - | source)
+. (pyenv init - | psub)
 
 # alias
 alias rm "rmtrash"
