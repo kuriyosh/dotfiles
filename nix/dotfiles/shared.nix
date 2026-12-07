@@ -15,6 +15,9 @@ in
     # herdr はログ・ソケットを ~/.config/herdr/ に書くため config.toml のみ symlink する
     ".config/herdr/config.toml".source = mkSymlink "herdr/config.toml";
     ".config/mise/config.toml".source = mkSymlink "mise/config.toml";
+    # 認証情報やセッションは端末に残し、設定ファイルだけ symlink する
+    ".pi/agent/settings.json".source = mkSymlink "pi/settings.json";
+    ".pi/agent/keybindings.json".source = mkSymlink "pi/keybindings.json";
     ".terraformrc".source = mkSymlink "terraform/.terraformrc";
   };
 
