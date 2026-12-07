@@ -122,7 +122,7 @@ mise の設定は 2 ファイルに分ける。mise は両方を自動でマー�
 ├── .emacs.d/               # Emacs 設定
 ├── tmux/                   # tmux 設定
 ├── starship/               # starship prompt 設定
-├── ghostty/, cursor/, vscode/, zed/, karabiner/, macOS/
+├── ghostty/, rex/, cursor/, vscode/, zed/, karabiner/, macOS/
 ├── .scripts/               # CLI スクリプト集 (PATH に追加される)
 ├── docs/
 │   └── rationale.md        # ツール選定の理由

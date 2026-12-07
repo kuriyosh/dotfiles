@@ -26,6 +26,7 @@ in
   home.file = {
     ".config/ghostty/config".source = mkSymlink "ghostty/config";
     ".config/karabiner".source = mkSymlink "karabiner";
+    ".config/rex/init.lua".source = mkSymlink "rex/init.lua";
     "Library/KeyBindings/DefaultKeyBinding.dict".source = mkSymlink "macOS/DefaultKeyBinding.dict";
     "Library/Application Support/Cursor/User/keybindings.json".source = mkSymlink "cursor/keybindings.json";
     "Library/Application Support/Cursor/User/settings.json".source = mkSymlink "cursor/settings.json";
