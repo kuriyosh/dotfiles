@@ -26,6 +26,10 @@ rex.bind("repeat/shift+l", "pane.resize", { amount = 5, direction = "right" })
 
 rex.bind("ctrl+t>r", "client.config.reload")
 
+rex.bind("ctrl+t>[", "pane.copy_mode.enter")
+
+rex.bind("alt+x", "client.palette.toggle")
+
 rex.bind("ctrl+t>ctrl+j", "session.next")
 rex.bind("ctrl+t>ctrl+k", "session.previous")
 
@@ -38,3 +42,4 @@ rex.bind("shift+cmd+left", "client.tab.move", { direction = "backward" })
 rex.bind("shift+cmd+right", "client.tab.move", { direction = "forward" })
 
 rex.bind("shift+enter", "pane.send_key", { key = "ctrl+j" })
+rex.bind("alt+h", "pane.send_key", { key = "alt+backspace" })
