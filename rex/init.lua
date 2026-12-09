@@ -28,10 +28,11 @@ rex.bind("ctrl+t>r", "client.config.reload")
 
 rex.bind("ctrl+t>[", "pane.copy_mode.enter")
 
-rex.bind("alt+x", "client.palette.toggle")
+rex.bind("cmd+k", "client.palette.toggle")
 
 rex.bind("ctrl+t>ctrl+j", "session.next")
 rex.bind("ctrl+t>ctrl+k", "session.previous")
+rex.bind("ctrl+t>w", "session.switch")
 
 rex.bind("ctrl+tab", "pane.focus_next")
 rex.bind("ctrl+shift+tab", "pane.focus_previous")
