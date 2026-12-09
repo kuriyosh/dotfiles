@@ -231,6 +231,52 @@ in
             cd "$dir"
           fi
         }
+
+        # Rex のセッション名を、1 つ目のタブの 1 つ目のペインがいる git リポジトリ名 (なければディレクトリ名) にする。
+        # init.lua の rex.on はサーバー側で動かないため、各ペインのシェルの chpwd で rename する
+        if [[ -n $REX_BLOCK ]] && (( $+commands[rex] )); then
+          _rex_autolabel() {
+            local state=$HOME/.local/state/rex-autolabel sid label first nblocks f dir common name
+            { read -r sid; read -r label; read -r first; read -r nblocks } < <(
+              rex session inspect "$REX_BLOCK" --json 2>/dev/null | jq -r '
+                def leaf: if .block_id then .block_id else .split.before | leaf end;
+                .session_id, .label,
+                ([.windows[0].layers[] | select(.kind == "tiled") | .layout | leaf][0]),
+                ([.windows[].layers[].layout | .. | objects | .block_id // empty] | length)')
+            [[ -n $first && $first != null ]] || return
+            f=$state/''${sid#session:}
+            if [[ ! -e $f ]]; then
+              # 既存セッションの名前は上書きしない。管理するのはこのシェルと同時に作られたセッションだけ
+              [[ $1 == init && $nblocks == 1 ]] || return
+              mkdir -p $state
+              print -r -- "$label" >| $f
+            fi
+            # 前回付けた名前と違う = 手動で rename された。以後は触らない
+            [[ $label == "$(<$f)" ]] || { command rm -f $f; return }
+            if [[ $first == $REX_BLOCK ]]; then
+              # chpwd の時点では新しい cwd が Rex にまだ報告されていない
+              dir=$PWD
+            else
+              dir=$(rex block call -b "$first" pwd 2>/dev/null | jq -r '.pwd // empty')
+              [[ -n $dir ]] || return
+              dir=/''${dir#file://*/}
+              printf -v dir '%b' "''${dir//\%/\\x}"
+            fi
+            common=$(git -C "$dir" rev-parse --path-format=absolute --git-common-dir 2>/dev/null)
+            if [[ -n $common ]]; then
+              # worktree でも元のリポジトリ名にするため、toplevel ではなく common dir から取る
+              if [[ $common:t == .git ]]; then name=$common:h:t; else name=''${''${common:t}%.git}; fi
+            else
+              name=$dir:t
+            fi
+            [[ -n $name && $name != $label ]] || return
+            rex session rename "$sid" "$name" >/dev/null 2>&1 && print -r -- "$name" >| $f
+          }
+          _rex_autolabel_chpwd() { _rex_autolabel &! }
+          autoload -Uz add-zsh-hook
+          add-zsh-hook chpwd _rex_autolabel_chpwd
+          _rex_autolabel init &!
+        fi
       ''
     ];
     shellAliases = {
