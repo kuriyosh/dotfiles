@@ -1,6 +1,8 @@
 theme = GitHub Dark High Contrast
 
 # Pane
+keybind = cmd+d=unbind
+keybind = cmd+shift+d=unbind
 keybind = alt+h=text:\x1b\x7f
 keybind = shift+space=text:\x20
 
