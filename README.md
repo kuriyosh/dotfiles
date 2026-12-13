@@ -109,23 +109,8 @@ mise の設定は 2 ファイルに分ける。mise は両方を自動でマー�
 
 ## Pi の設定
 
-Home Manager は `pi/settings.json` と `pi/keybindings.json` を `~/.pi/agent/` に symlink する。
-認証情報 (`auth.json`)、モデルキャッシュ (`models-store.json`)、セッション (`sessions/`) は各端末に残し、Git では管理しない。
-`PI_CODING_AGENT_DIR` を上書きしている場合、このリンク先の設定は Pi に読み込まれない。
-
-既存の `settings.json` がある端末では、必要な設定を `pi/settings.json` に取り込んだうえで `home-manager switch -b backup --flake ~/projects/dotfiles --impure` を実行する。既存ファイルは `settings.json.backup` に退避される。
-適用後は Pi から設定を変更するとリポジトリ側のファイルも更新されるため、コミット前に差分を確認する。
-
-Herdr の copy mode と端末のスクロール履歴を利用できるよう、Pi の TUI は `regular` モードをデフォルトにする。
-
-共有キーバインド：
-
-- `Ctrl+H`: カーソル直前の文字を削除 (`Backspace` もそのまま使える)
-- `Shift+Enter` / `Ctrl+J`: 入力欄で改行。`Enter` は送信
-- `Ctrl+L`: 未割り当て。Pi には会話を保持したまま表示だけを消す組み込みのキーバインドがないため、`/new` には割り当てない
-- `Ctrl+Shift+L`: モデル選択 (`/model` でも開ける)
-
-キーバインドの変更は Pi の `/reload` で反映できる。`Shift+Enter` を区別できるよう、Ghostty の独自変換は使わず、tmux では拡張キーを CSI-u 形式で転送する。
+Pi 本体は mise でインストールする。設定とキーバインドは `kuriyosh-agents` リポジトリの `pi/` で管理する。
+`kuriyosh-agents/install.sh` が `PI_CODING_AGENT_DIR`（既定は `~/.pi/agent/`）にシンボリックリンクを作成する。
 
 ## ディレクトリ構成
 
@@ -138,7 +123,6 @@ Herdr の copy mode と端末のスクロール履歴を利用できるよう、
 │       └── darwin.nix      # macOS 固有 (Homebrew, defaults, ghostty 等)
 ├── Brewfile                # Homebrew cask
 ├── mise/config.toml        # mise 管理ツール (~/.config/mise/config.toml に symlink)
-├── pi/                     # Pi の共有設定・キーバインド (~/.pi/agent/ に個別に symlink)
 ├── install.sh              # bootstrap
 ├── .emacs.d/               # Emacs 設定
 ├── tmux/                   # tmux 設定

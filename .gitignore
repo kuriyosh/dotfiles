@@ -72,8 +72,3 @@ tmux/plugins
 # Karabiner
 ###########################
 karabiner/automatic_backups/
-
-# Pi: 共有設定のみ追跡する
-/pi/*
-!/pi/settings.json
-!/pi/keybindings.json
