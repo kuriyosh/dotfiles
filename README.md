@@ -127,7 +127,9 @@ Pi 本体は mise でインストールする。設定とキーバインドは `
 ├── .emacs.d/               # Emacs 設定
 ├── tmux/                   # tmux 設定
 ├── starship/               # starship prompt 設定
-├── ghostty/, rex/, cursor/, vscode/, zed/, karabiner/, macOS/
+├── herdr/                  # Herdr TUI 設定
+├── herdr-app/              # Herdr デスクトップアプリ設定 (TUI 風キーマップの layout と mod)
+├── ghostty/, cursor/, vscode/, zed/, karabiner/, macOS/
 ├── .scripts/               # CLI スクリプト集 (PATH に追加される)
 ├── docs/
 │   └── rationale.md        # ツール選定の理由

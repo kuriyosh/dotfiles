@@ -1,7 +1,13 @@
-{ config, lib, dotfilesDir, ... }:
+{ config, lib, pkgs, dotfilesDir, ... }:
 
 let
   mkSymlink = path: config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/${path}";
+  herdrCopyMode = pkgs.fetchFromGitHub {
+    owner = "willfish";
+    repo = "herdr-copy-mode";
+    rev = "3cacfbcd6743041420ea574b20de156edfd5747b";
+    hash = "sha256-00fhElKIPos3lgS2s/Izce6DQmiQxD3WdJSAHboNTVo=";
+  };
 in
 {
   home.activation.homebrew = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
@@ -26,7 +32,18 @@ in
   home.file = {
     ".config/ghostty/config".source = mkSymlink "ghostty/config";
     ".config/karabiner".source = mkSymlink "karabiner";
-    ".config/rex/init.lua".source = mkSymlink "rex/init.lua";
+    # herdr-app は設定や mod と同じディレクトリに状態や型定義を書き込むため、ファイル単位で symlink する
+    ".config/herdr-app/settings.json".source = mkSymlink "herdr-app/settings.json";
+    ".config/herdr-app/keys.json".source = mkSymlink "herdr-app/keys.json";
+    ".config/herdr-app/layouts/tui-keymap.json".source = mkSymlink "herdr-app/layouts/tui-keymap.json";
+    ".config/herdr-app/mods/copy-mode" = {
+      source = "${herdrCopyMode}/mods/copy-mode";
+      recursive = true;
+    };
+    ".config/herdr-app/mods/tui-keymap-agents/main.js".source = mkSymlink "herdr-app/mods/tui-keymap-agents/main.js";
+    ".config/herdr-app/mods/tui-keymap-agents/mod.json".source = mkSymlink "herdr-app/mods/tui-keymap-agents/mod.json";
+    ".config/herdr-app/mods/tui-keymap-picker/main.js".source = mkSymlink "herdr-app/mods/tui-keymap-picker/main.js";
+    ".config/herdr-app/mods/tui-keymap-picker/mod.json".source = mkSymlink "herdr-app/mods/tui-keymap-picker/mod.json";
     "Library/KeyBindings/DefaultKeyBinding.dict".source = mkSymlink "macOS/DefaultKeyBinding.dict";
     "Library/Application Support/Cursor/User/keybindings.json".source = mkSymlink "cursor/keybindings.json";
     "Library/Application Support/Cursor/User/settings.json".source = mkSymlink "cursor/settings.json";
