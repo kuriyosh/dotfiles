@@ -72,3 +72,6 @@ tmux/plugins
 # Karabiner
 ###########################
 karabiner/automatic_backups/
+
+# Pi
+.pi/mcp.local.json

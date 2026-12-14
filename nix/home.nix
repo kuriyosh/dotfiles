@@ -107,6 +107,7 @@ in
       ".DS_Store"
       ".clinerules"
       "**/.claude/settings.local.json"
+      "**/.pi/mcp.local.json"
       ".serena"
       ".wtp.yml"
       ".symphony-prompt.md"
