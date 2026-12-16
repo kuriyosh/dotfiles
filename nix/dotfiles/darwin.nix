@@ -50,6 +50,8 @@ in
     ".config/herdr-app/mods/tui-keymap-agents/mod.json".source = mkSymlink "herdr-app/mods/tui-keymap-agents/mod.json";
     ".config/herdr-app/mods/tui-keymap-picker/main.js".source = mkSymlink "herdr-app/mods/tui-keymap-picker/main.js";
     ".config/herdr-app/mods/tui-keymap-picker/mod.json".source = mkSymlink "herdr-app/mods/tui-keymap-picker/mod.json";
+    ".config/herdr-app/mods/tui-keymap-spaces/main.js".source = mkSymlink "herdr-app/mods/tui-keymap-spaces/main.js";
+    ".config/herdr-app/mods/tui-keymap-spaces/mod.json".source = mkSymlink "herdr-app/mods/tui-keymap-spaces/mod.json";
     "Library/KeyBindings/DefaultKeyBinding.dict".source = mkSymlink "macOS/DefaultKeyBinding.dict";
     "Library/Application Support/Cursor/User/keybindings.json".source = mkSymlink "cursor/keybindings.json";
     "Library/Application Support/Cursor/User/settings.json".source = mkSymlink "cursor/settings.json";

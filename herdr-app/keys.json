@@ -94,7 +94,7 @@
     "ctrl-t shift-/": "app.help",
     "ctrl-t s": "app.settings",
     "ctrl-t q": "window.close",
-    "ctrl-t w": "mod.open:tui-keymap-picker",
+    "ctrl-t w": "tui-keymap-spaces.focus",
     "ctrl-t g": "mod.open:tui-keymap-picker",
     "ctrl-t shift-n": "space.new",
     "ctrl-t shift-w": "space.rename",
