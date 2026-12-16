@@ -24,7 +24,8 @@ id_ed25519*
 ###########################
 # Emacs Local Files
 ###########################
-/.emacs.d/undohist/*
+/.emacs.d/undohist/
+/.emacs.d.bak/
 /.emacs.d/template/*
 /.emacs.d/recentf
 /.emacs.d/auto-save-list/*

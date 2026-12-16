@@ -89,9 +89,7 @@
     "rust-analyzer.inlayHints.renderColons": false,
     "rust-analyzer.inlayHints.typeHints.enable": false,
     "scss.validate": false,
-    "security.workspace.trust.banner": "never",
-    "security.workspace.trust.enabled": false,
-    "security.workspace.trust.untrustedFiles": "open",
+    "security.workspace.trust.enabled": true,
     "terminal.external.osxExec": "warp.app",
     "terminal.integrated.defaultProfile.osx": "zsh",
     "terminal.integrated.env.osx": {
