@@ -3,6 +3,6 @@
   "sounds": {
     "enabled": true
   },
-  "minimum_contrast": 1.0,
-  "theme": "kanagawa"
+  "minimum_contrast": 1,
+  "appearance": "dark"
 }

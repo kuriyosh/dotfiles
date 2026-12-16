@@ -60,9 +60,11 @@ mise upgrade
 
 ## Herdr デスクトップアプリ (macOS)
 
-`home-manager switch --flake . --impure` で設定、テーマ、mod を配置し、`tui-keymap` レイアウトを選択する。Herdr が停止中なら次回起動時に反映される。`shared.json` のレイアウト以外の状態は端末ごとに保持する。
+Herdr を一度起動してから `home-manager switch --flake . --impure` を実行する。標準の `main` から Spaces 部分だけを差し替えた `kuriyosh-layout` を生成する。アプリの更新後も同じコマンドで再生成できる。レイアウトの選択は変更しない。
 
-`Ctrl+t` → `w` で Spaces にフォーカスするには、`tui-keymap` のサイドバーが表示されている必要がある。非表示なら `Ctrl+t` → `b` で開く。
+`herdr-app do layout.switch --name kuriyosh-layout` で切り替える。`Ctrl+t` → `w` でサイドバーの Spaces にフォーカスする。非表示なら `Ctrl+t` → `b` で先に開く。`j` / `k`、`↓` / `↑`、`Ctrl+n` / `Ctrl+p` で移動し、`Enter` で選択、`Esc` でキャンセルする。
+
+`Ctrl+t` → `g` または `Cmd+p` で標準の Picker を開く。
 
 ## Emacs の日本語設定
 
@@ -134,7 +136,7 @@ Pi 本体は mise でインストールする。設定とキーバインドは `
 ├── tmux/                   # tmux 設定
 ├── starship/               # starship prompt 設定
 ├── herdr/                  # Herdr TUI 設定
-├── herdr-app/              # Herdr デスクトップアプリ設定 (TUI 風キーマップの layout と mod)
+├── herdr-app/              # Herdr デスクトップアプリ設定 (キーマップ、レイアウト、mod)
 ├── ghostty/, cursor/, vscode/, zed/, karabiner/, macOS/
 ├── .scripts/               # CLI スクリプト集 (PATH に追加される)
 ├── docs/
