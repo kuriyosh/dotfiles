@@ -2,6 +2,51 @@
 
 let
   mkSymlink = path: config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/${path}";
+  selectHerdrLayout = pkgs.writeShellScript "select-herdr-layout" ''
+    set -euo pipefail
+    export HERDR_APP_HOME="$HOME/.config/herdr-app"
+    jq=${lib.getExe pkgs.jq}
+
+    # 起動中は Herdr がメモリ上の状態を shared.json に書き戻すため、CLI を通す。
+    if [[ -S "$HERDR_APP_HOME/herdr-app.sock" ]]; then
+      for app in "$HOME/.local/bin/herdr-app" \
+                 "$HOME/Applications/Herdr.app/Contents/MacOS/Herdr" \
+                 /Applications/Herdr.app/Contents/MacOS/Herdr; do
+        [[ -x "$app" ]] && break
+      done
+      if status=$("$app" status); then
+        layout=$("$jq" -er .layout <<< "$status")
+        if [[ "$layout" != tui-keymap ]]; then
+          # symlink 配置直後はファイル監視が新しい layout をまだ認識していないことがある。
+          "$app" do layout.switch --name tui-keymap || {
+            sleep 1
+            "$app" do layout.switch --name tui-keymap
+          }
+        fi
+        exit 0
+      elif [[ $? != 2 ]]; then
+        # 終了後に socket だけ残っている場合、status は 2 (no Herdr window) を返す。
+        exit 1
+      fi
+    fi
+
+    shared="$HERDR_APP_HOME/shared.json"
+    if [[ -f "$shared" ]] && "$jq" -e '.layout == "tui-keymap"' "$shared" >/dev/null; then
+      exit 0
+    fi
+    tmp=$(mktemp "$shared.XXXXXX")
+    trap 'rm -f "$tmp"' EXIT
+    if [[ -e "$shared" ]]; then
+      "$jq" -es '
+        if length == 1 and (.[0] | type == "object") then
+          .[0] | .layout = "tui-keymap"
+        else error("Invalid shared.json") end
+      ' "$shared" > "$tmp"
+    else
+      echo '{"layout":"tui-keymap"}' > "$tmp"
+    fi
+    mv "$tmp" "$shared"
+  '';
   herdrCopyModeSrc = pkgs.fetchFromGitHub {
     owner = "willfish";
     repo = "herdr-copy-mode";
@@ -30,6 +75,10 @@ in
     fi
   '';
 
+  home.activation.herdrLayout = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    run ${selectHerdrLayout}
+  '';
+
   home.activation.macosDefaults = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     # Dock: auto-hide
     run /usr/bin/defaults write com.apple.dock autohide -bool true
@@ -48,6 +97,7 @@ in
     # herdr-app は設定や mod と同じディレクトリに状態や型定義を書き込むため、ファイル単位で symlink する
     ".config/herdr-app/settings.json".source = mkSymlink "herdr-app/settings.json";
     ".config/herdr-app/keys.json".source = mkSymlink "herdr-app/keys.json";
+    ".config/herdr-app/themes/kanagawa.json".source = mkSymlink "herdr-app/themes/kanagawa.json";
     ".config/herdr-app/layouts/tui-keymap.json".source = mkSymlink "herdr-app/layouts/tui-keymap.json";
     ".config/herdr-app/mods/copy-mode" = {
       source = herdrCopyMode;

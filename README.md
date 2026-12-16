@@ -58,6 +58,12 @@ brew bundle --file=~/projects/dotfiles/Brewfile
 mise upgrade
 ```
 
+## Herdr デスクトップアプリ (macOS)
+
+`home-manager switch --flake . --impure` で設定、テーマ、mod を配置し、`tui-keymap` レイアウトを選択する。Herdr が停止中なら次回起動時に反映される。`shared.json` のレイアウト以外の状態は端末ごとに保持する。
+
+`Ctrl+t` → `w` で Spaces にフォーカスするには、`tui-keymap` のサイドバーが表示されている必要がある。非表示なら `Ctrl+t` → `b` で開く。
+
 ## Emacs の日本語設定
 
 - 通常起動と Git 編集用の `cli.el` は、UTF-8 言語環境と UTF-8・LF を使う。
