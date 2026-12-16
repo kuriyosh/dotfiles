@@ -2,7 +2,7 @@
 
 let
   mkSymlink = path: config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/${path}";
-  inherit (pkgs.stdenv) isDarwin;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
 in
 {
   home.username = username;
@@ -16,7 +16,7 @@ in
     jq
     lesspipe
     nkf
-    sourceHighlight
+    source-highlight
     inetutils
     ripgrep
     tree
