@@ -8,11 +8,18 @@ let
     rev = "3cacfbcd6743041420ea574b20de156edfd5747b";
     hash = "sha256-00fhElKIPos3lgS2s/Izce6DQmiQxD3WdJSAHboNTVo=";
   };
-  herdrCopyMode = pkgs.applyPatches {
+  herdrCopyMode = pkgs.stdenvNoCC.mkDerivation {
     name = "herdr-copy-mode";
     src = "${herdrCopyModeSrc}/mods/copy-mode";
     # macOS の GPUI は Enter の key_char に改行を渡すため、キー名で判定する。
     patches = [ ../../herdr-app/patches/copy-mode-enter.patch ];
+    nativeBuildInputs = [ pkgs.esbuild ];
+    # Herdr は相対 import の symlink が mod 外の Nix store を指すと読み込みを拒否する。
+    installPhase = ''
+      mkdir -p "$out"
+      cp mod.json "$out/"
+      esbuild main.js --bundle --format=esm --external:herdr --external:gpui-kit --outfile="$out/main.js"
+    '';
   };
 in
 {
