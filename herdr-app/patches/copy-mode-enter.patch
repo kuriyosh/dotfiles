@@ -1,0 +1,10 @@
+--- a/main.js
++++ b/main.js
+@@ -11,6 +11,7 @@ function keyName({ key, key_char, modifiers }) {
+   if (modifiers.alt || modifiers.platform) return null;
+   if (modifiers.control) return modifiers.shift ? null : `ctrl-${key}`;
+   if (key === "space" || key_char === " ") return "space";
++  if (key === "enter") return key;
+   const ch = key_char || key;
+   return modifiers.shift && ch.length === 1 ? shifted[ch] ?? ch.toUpperCase() : ch;
+ }

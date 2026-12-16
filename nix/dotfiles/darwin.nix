@@ -2,11 +2,17 @@
 
 let
   mkSymlink = path: config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/${path}";
-  herdrCopyMode = pkgs.fetchFromGitHub {
+  herdrCopyModeSrc = pkgs.fetchFromGitHub {
     owner = "willfish";
     repo = "herdr-copy-mode";
     rev = "3cacfbcd6743041420ea574b20de156edfd5747b";
     hash = "sha256-00fhElKIPos3lgS2s/Izce6DQmiQxD3WdJSAHboNTVo=";
+  };
+  herdrCopyMode = pkgs.applyPatches {
+    name = "herdr-copy-mode";
+    src = "${herdrCopyModeSrc}/mods/copy-mode";
+    # macOS の GPUI は Enter の key_char に改行を渡すため、キー名で判定する。
+    patches = [ ../../herdr-app/patches/copy-mode-enter.patch ];
   };
 in
 {
@@ -37,7 +43,7 @@ in
     ".config/herdr-app/keys.json".source = mkSymlink "herdr-app/keys.json";
     ".config/herdr-app/layouts/tui-keymap.json".source = mkSymlink "herdr-app/layouts/tui-keymap.json";
     ".config/herdr-app/mods/copy-mode" = {
-      source = "${herdrCopyMode}/mods/copy-mode";
+      source = herdrCopyMode;
       recursive = true;
     };
     ".config/herdr-app/mods/tui-keymap-agents/main.js".source = mkSymlink "herdr-app/mods/tui-keymap-agents/main.js";
