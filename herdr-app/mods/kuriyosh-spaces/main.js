@@ -1,17 +1,26 @@
 import { ScrollHandle } from "gpui-base";
+import { div } from "gpui-kit";
 import { checking, focused, nextCommand, run } from "herdr";
 import SheetSide from "sheet-side/main.js";
 import { SpaceList } from "sheet-side/spaces.js";
 
+const statusLabels = { blocked: "Needs you", done: "Done", working: "Working", idle: "Idle" };
+const statusColor = (t, status) => t[status] ?? t.border;
+
 class FocusableSpaces extends SpaceList {
-  row(item, ...args) {
-    const row = super.row(item, ...args);
+  row(item, t, _fill, ...args) {
+    const { status } = item.w;
+    const color = statusColor(t, status);
+    const row = super.row(item, t, color, ...args)
+      .tooltip(statusLabels[status] ?? "No agent");
+    // worktree 行は四角の代わりにブランチアイコンが出るため、インデントに状態を置く。
+    if (item.tree) row.child(div().absolute().left(11).top(9.5).size(9).rounded(3).bg(color));
     this.items.set(item.w.id, row);
     return row;
   }
 
-  compact(item, ...args) {
-    const row = super.compact(item, ...args);
+  compact(item, t) {
+    const row = super.compact(item, t, statusColor(t, item.w.status));
     this.items.set(item.w.id, row);
     return row;
   }
