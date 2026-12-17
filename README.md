@@ -64,7 +64,9 @@ Herdr を一度起動してから `home-manager switch --flake . --impure` を�
 
 `herdr-app do layout.switch --name kuriyosh-layout` で切り替える。`Ctrl+t` → `w` でサイドバーの Spaces にフォーカスする。非表示なら `Ctrl+t` → `b` で先に開く。`j` / `k`、`↓` / `↑`、`Ctrl+n` / `Ctrl+p` で移動し、`Enter` で選択、`Esc` でキャンセルする。
 
-Spaces の名前の左にある四角は、エージェントの状態を Agents と同じ色で示す。複数いる場合は「要対応 → 完了 → 作業中 → 待機中」の順で優先する。行にマウスを合わせると状態名を確認できる。
+サイドバーを展開すると、各 Space の下に開いているタブの番号と名前が並ぶ。タブ一覧は表示専用で、フォーカスは Space 単位で移動する。
+
+Space 名の左の四角とタブ名の右の丸は、エージェントの状態を Agents と同じ色で示す。複数いる場合は「要対応 → 完了 → 作業中 → 待機中」の順で優先する。Space 名にマウスを合わせると状態名を確認できる。
 
 `Ctrl+t` → `g` または `Cmd+p` で標準の Picker を開く。
 

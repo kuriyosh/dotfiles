@@ -1,8 +1,18 @@
 {
-  "zoom": 0.9,
+  "layouts": {
+    "kuriyosh-layout": {
+      "sidebar_button": "hide"
+    }
+  },
+  "zoom": 0.8999999761581421,
   "sounds": {
     "enabled": true
   },
-  "minimum_contrast": 1,
+  "font_ligatures": false,
+  "terminal_rtl": false,
+  "terminal_line_height": 1.0,
+  "terminal_cell_width": 1.0,
+  "terminal_scroll_speed": 1.0,
+  "minimum_contrast": 1.0,
   "appearance": "dark"
 }
