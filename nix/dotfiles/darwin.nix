@@ -36,8 +36,11 @@ let
   herdrCopyMode = pkgs.stdenvNoCC.mkDerivation {
     name = "herdr-copy-mode";
     src = "${herdrCopyModeSrc}/mods/copy-mode";
-    # macOS の GPUI は Enter の key_char に改行を渡すため、キー名で判定する。
-    patches = [ ../../herdr-app/patches/copy-mode-enter.patch ];
+    patches = [
+      # macOS の GPUI は Enter の key_char に改行を渡すため、キー名で判定する。
+      ../../herdr-app/patches/copy-mode-enter.patch
+      ../../herdr-app/patches/copy-mode-scroll.patch
+    ];
     nativeBuildInputs = [ pkgs.esbuild ];
     # Herdr は相対 import の symlink が mod 外の Nix store を指すと読み込みを拒否する。
     installPhase = ''

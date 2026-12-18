@@ -1,0 +1,25 @@
+--- a/main.js
++++ b/main.js
+@@ -118,11 +118,10 @@
+-  cleanup() {
++  cleanup(restoreScroll = false) {
+     if (!this.terminal || this.finished) return;
+     this.finished = true;
+     this.acknowledge?.();
+     run("terminal.clear_selection", { terminal: this.terminal });
+-    // Restore from a known origin, even if Esc closed the popup with a native
+-    // edit still in flight. The desktop runs both requests after prior edits.
+-    if (this.entryOffset != null && this.scroll()) {
++    // The popup can also be dismissed by scrolling in another pane.
++    if (restoreScroll && this.entryOffset != null && this.scroll()) {
+       run("terminal.scroll", { terminal: this.terminal, to: "bottom" });
+       if (this.entryOffset > 0) {
+         run("terminal.scroll", { terminal: this.terminal, lines: -this.entryOffset });
+@@ -367,6 +366,6 @@
+   finish(action) {
+     if (action === "yank") run("terminal.copy");
+-    this.cleanup();
++    this.cleanup(Boolean(this.target()));
+     closeOverlay(this.overlay);
+     if (action === "search") run("terminal.search");
+   }
