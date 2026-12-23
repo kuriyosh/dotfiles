@@ -11,13 +11,14 @@ let
     set -euo pipefail
     app="$HOME/.config/herdr-app"
     src="${dotfilesDir}/herdr-app"
+    jq=${lib.getExe pkgs.jq}
     if [[ ! -f "$app/layouts/main.json" || ! -f "$app/mods/sheet-side/main.js" ]]; then
       echo 'Start Herdr once and run home-manager switch again to install kuriyosh-layout.' >&2
       exit 0
     fi
     tmp=$(mktemp -d "$app/.kuriyosh-layout.XXXXXX")
     trap 'rm -rf "$tmp"' EXIT
-    ${lib.getExe pkgs.jq} -ef "$src/layouts/kuriyosh-layout.jq" "$app/layouts/main.json" > "$tmp/kuriyosh-layout.json"
+    "$jq" -ef "$src/layouts/kuriyosh-layout.jq" "$app/layouts/main.json" > "$tmp/kuriyosh-layout.json"
     ${lib.getExe pkgs.esbuild} "$src/mods/kuriyosh-spaces/main.js" \
       --bundle --format=esm --alias:sheet-side="$app/mods/sheet-side" \
       --external:herdr --external:gpui-kit --external:gpui-base --outfile="$tmp/main.js"
@@ -26,6 +27,25 @@ let
       file="$tmp/''${dest##*/}"
       ${pkgs.diffutils}/bin/cmp -s "$file" "$dest" || mv "$file" "$dest"
     done
+
+    # 起動中に shared.json を直接編集すると、Herdr が保持する状態で上書きされる。
+    if [[ -S "$app/herdr-app.sock" ]]; then
+      export PATH="$HOME/.local/bin:$PATH" HERDR_APP_HOME="$app"
+      if ! status=$(herdr-app status); then
+        echo 'Cannot reach Herdr. Run home-manager switch again after restarting Herdr.' >&2
+      elif ! "$jq" -e '.layout == "kuriyosh-layout"' <<< "$status" >/dev/null; then
+        # 初回生成時は Herdr が新しいレイアウトを検出するまで待つ必要がある。
+        herdr-app do layout.switch --name kuriyosh-layout || {
+          sleep 1
+          herdr-app do layout.switch --name kuriyosh-layout
+        }
+      fi
+    elif [[ ! -f "$app/shared.json" ]]; then
+      echo '{"layout":"kuriyosh-layout"}' > "$app/shared.json"
+    elif ! "$jq" -e '.layout == "kuriyosh-layout"' "$app/shared.json" >/dev/null; then
+      "$jq" -ce '.layout = "kuriyosh-layout"' "$app/shared.json" > "$tmp/shared.json"
+      mv "$tmp/shared.json" "$app/shared.json"
+    fi
   '';
 in
 {

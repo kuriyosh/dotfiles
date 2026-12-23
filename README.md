@@ -60,9 +60,9 @@ mise upgrade
 
 ## Herdr デスクトップアプリ (macOS)
 
-Herdr を一度起動してから `home-manager switch --flake . --impure` を実行する。標準の `main` から Spaces 部分だけを差し替えた `kuriyosh-layout` を生成する。アプリの更新後も同じコマンドで再生成できる。レイアウトの選択は変更しない。
+Herdr を一度起動してから `home-manager switch --flake . --impure` を実行する。標準の `main` から Spaces 部分だけを差し替えた `kuriyosh-layout` を生成する。`home-manager switch` のたびにこのレイアウトを選択し、Herdr が起動中ならその場で、停止中なら次回起動時に反映する。
 
-`herdr-app do layout.switch --name kuriyosh-layout` で切り替える。`Ctrl+t` → `w` でサイドバーの Spaces にフォーカスする。非表示なら `Ctrl+t` → `b` で先に開く。`j` / `k`、`↓` / `↑`、`Ctrl+n` / `Ctrl+p` で移動し、`Enter` で選択、`Esc` でキャンセルする。
+`Ctrl+t` → `w` でサイドバーの Spaces にフォーカスする。非表示なら `Ctrl+t` → `b` で先に開く。`j` / `k`、`↓` / `↑`、`Ctrl+n` / `Ctrl+p` で移動し、`Enter` で選択、`Esc` でキャンセルする。
 
 サイドバーを展開すると、各 Space の下に開いているタブの番号と名前が並ぶ。タブ一覧は表示専用で、フォーカスは Space 単位で移動する。
 
