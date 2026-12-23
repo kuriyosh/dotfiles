@@ -27,28 +27,6 @@ let
       ${pkgs.diffutils}/bin/cmp -s "$file" "$dest" || mv "$file" "$dest"
     done
   '';
-  herdrCopyModeSrc = pkgs.fetchFromGitHub {
-    owner = "willfish";
-    repo = "herdr-copy-mode";
-    rev = "3cacfbcd6743041420ea574b20de156edfd5747b";
-    hash = "sha256-00fhElKIPos3lgS2s/Izce6DQmiQxD3WdJSAHboNTVo=";
-  };
-  herdrCopyMode = pkgs.stdenvNoCC.mkDerivation {
-    name = "herdr-copy-mode";
-    src = "${herdrCopyModeSrc}/mods/copy-mode";
-    patches = [
-      # macOS の GPUI は Enter の key_char に改行を渡すため、キー名で判定する。
-      ../../herdr-app/patches/copy-mode-enter.patch
-      ../../herdr-app/patches/copy-mode-scroll.patch
-    ];
-    nativeBuildInputs = [ pkgs.esbuild ];
-    # Herdr は相対 import の symlink が mod 外の Nix store を指すと読み込みを拒否する。
-    installPhase = ''
-      mkdir -p "$out"
-      cp mod.json "$out/"
-      esbuild main.js --bundle --format=esm --external:herdr --external:gpui-kit --outfile="$out/main.js"
-    '';
-  };
 in
 {
   home.activation.homebrew = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
@@ -81,10 +59,8 @@ in
     ".config/herdr-app/settings.json".source = mkSymlink "herdr-app/settings.json";
     ".config/herdr-app/keys.json".source = mkSymlink "herdr-app/keys.json";
     ".config/herdr-app/mods/kuriyosh-spaces/mod.json".source = mkSymlink "herdr-app/mods/kuriyosh-spaces/mod.json";
-    ".config/herdr-app/mods/copy-mode" = {
-      source = herdrCopyMode;
-      recursive = true;
-    };
+    ".config/herdr-app/mods/kuriyosh-copy-mode/main.js".source = mkSymlink "herdr-app/mods/kuriyosh-copy-mode/main.js";
+    ".config/herdr-app/mods/kuriyosh-copy-mode/mod.json".source = mkSymlink "herdr-app/mods/kuriyosh-copy-mode/mod.json";
     "Library/KeyBindings/DefaultKeyBinding.dict".source = mkSymlink "macOS/DefaultKeyBinding.dict";
     "Library/Application Support/Cursor/User/keybindings.json".source = mkSymlink "cursor/keybindings.json";
     "Library/Application Support/Cursor/User/settings.json".source = mkSymlink "cursor/settings.json";

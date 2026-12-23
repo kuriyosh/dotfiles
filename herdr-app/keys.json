@@ -125,7 +125,7 @@
     "ctrl-t w": "kuriyosh-spaces.focus"
   },
   "terminal": {
-    "ctrl-t [": "mod.open:copy-mode",
+    "ctrl-t [": "mod.open:kuriyosh-copy-mode",
     "cmd-c": "terminal.copy",
     "cmd-v": "terminal.paste",
     "ctrl-v": "terminal.paste_image",
