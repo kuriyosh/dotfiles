@@ -601,6 +601,21 @@ MELPA は各パッケージの最新ビルドしか残さないため、ロー�
         (setq root (expand-file-name root))
         (list 'vc (vc-responsible-backend root t) root))))
   (add-hook 'project-find-functions #'my/project-find-js-root)
+  ;; TypeScript 7 では tsserver.js がなくなり、tsc 自体が LSP を提供する。
+  (defun my/eglot-typescript-server (_interactive project)
+    (let* ((dir (expand-file-name "node_modules/typescript/" (project-root project)))
+           (tsc (expand-file-name "bin/tsc" dir)))
+      (if (and (file-executable-p tsc)
+               (not (file-exists-p (expand-file-name "lib/tsserver.js" dir))))
+          (list (file-local-name tsc) "--lsp" "--stdio")
+        '("typescript-language-server" "--stdio"))))
+  (add-to-list 'eglot-server-programs
+               '(((js-mode :language-id "javascript")
+                  (js-ts-mode :language-id "javascript")
+                  (tsx-ts-mode :language-id "typescriptreact")
+                  (typescript-ts-mode :language-id "typescript")
+                  (typescript-mode :language-id "typescript"))
+                 . my/eglot-typescript-server))
   (add-to-list 'eglot-server-programs
                '((rust-ts-mode rust-mode) "mise" "exec" "--" "rust-analyzer"))
   (add-to-list 'eglot-server-programs
