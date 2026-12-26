@@ -166,9 +166,10 @@ in
         fpath=($HOME/.docker/completions $fpath)
       '')
       (lib.optionalString (!isDarwin) ''
-        # SSH agent socket を固定パスに張り替える
-        # tmux 再接続後も新しいソケットを参照でき、鍵取得の失敗を防ぐ
-        if [ -n "$SSH_CONNECTION" ]; then
+        # Herdr は SSH 接続とは独立して起動するため、継承した agent で転送先を上書きしない。
+        if [ -n "$HC_TERMINAL_ID" ]; then
+          export SSH_AUTH_SOCK="$HOME/.ssh/ssh_auth_sock"
+        elif [ -n "$SSH_CONNECTION" ]; then
           if [ -S "$SSH_AUTH_SOCK" ] && [ "$SSH_AUTH_SOCK" != "$HOME/.ssh/ssh_auth_sock" ]; then
             ln -sf "$SSH_AUTH_SOCK" "$HOME/.ssh/ssh_auth_sock"
           fi
